@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio - Acceso Restringido</title>
+
+<style>
+body{
+    margin:0;
+    background:#0d1117;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:#111827;
+    padding:12px;
+    color:white;
+    text-align:center;
+    font-size:18px;
+    box-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+
+#viewer{
+    width:100%;
+    max-width:1000px;
+    margin:auto;
+    padding:10px;
+}
+
+.page{
+    width:100%;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+    user-select:none;
+    -webkit-user-drag:none;
+    pointer-events:none;
+}
+
+.watermark{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(-30deg);
+    font-size:50px;
+    color:rgba(255,255,255,0.06);
+    z-index:9999;
+    pointer-events:none;
+    text-align:center;
+    white-space:nowrap;
+}
+
+.notice{
+    color:#9ca3af;
+    text-align:center;
+    padding:10px;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+    .watermark{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+Guía de Estudio Autodidacta — Acceso Visual Restringido
+</header>
+
+<div class="watermark">
+USO EXCLUSIVO<br>PROHIBIDA SU REPRODUCCIÓN
+</div>
+
+<div id="viewer">
+<img class="page" src="pages/page_1.jpg" loading="lazy">
+<img class="page" src="pages/page_2.jpg" loading="lazy">
+<img class="page" src="pages/page_3.jpg" loading="lazy">
+<img class="page" src="pages/page_4.jpg" loading="lazy">
+<img class="page" src="pages/page_5.jpg" loading="lazy">
+<img class="page" src="pages/page_6.jpg" loading="lazy">
+<img class="page" src="pages/page_7.jpg" loading="lazy">
+<img class="page" src="pages/page_8.jpg" loading="lazy">
+<img class="page" src="pages/page_9.jpg" loading="lazy">
+<img class="page" src="pages/page_10.jpg" loading="lazy">
+<img class="page" src="pages/page_11.jpg" loading="lazy">
+<img class="page" src="pages/page_12.jpg" loading="lazy">
+<img class="page" src="pages/page_13.jpg" loading="lazy">
+<img class="page" src="pages/page_14.jpg" loading="lazy">
+<img class="page" src="pages/page_15.jpg" loading="lazy">
+<img class="page" src="pages/page_16.jpg" loading="lazy">
+<img class="page" src="pages/page_17.jpg" loading="lazy">
+<img class="page" src="pages/page_18.jpg" loading="lazy">
+<img class="page" src="pages/page_19.jpg" loading="lazy">
+<img class="page" src="pages/page_20.jpg" loading="lazy">
+<img class="page" src="pages/page_21.jpg" loading="lazy">
+<img class="page" src="pages/page_22.jpg" loading="lazy">
+<img class="page" src="pages/page_23.jpg" loading="lazy">
+<img class="page" src="pages/page_24.jpg" loading="lazy">
+
+</div>
+
+<div class="notice">
+© 2026 Ing. Uvil Padilla · Visualización protegida
+</div>
+
+<script>
+// Bloqueos básicos
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.addEventListener('keydown', function(e){
+    if(
+        (e.ctrlKey && ['s','p','u','c'].includes(e.key.toLowerCase())) ||
+        e.key === 'F12'
+    ){
+        e.preventDefault();
+    }
+});
+
+document.addEventListener('dragstart', e => e.preventDefault());
+document.addEventListener('selectstart', e => e.preventDefault());
+
+// Bloquea impresión
+window.onbeforeprint = function(){
+    alert('Impresión deshabilitada');
+    return false;
+};
+
+// Detecta DevTools básico
+setInterval(function(){
+    const threshold = 160;
+    if(window.outerWidth - window.innerWidth > threshold ||
+       window.outerHeight - window.innerHeight > threshold){
+        document.body.innerHTML = '';
+    }
+},1000);
+</script>
+
+</body>
+</html>
